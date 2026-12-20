@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c7tnojgn2vnu8"]
 
-[ext_resource type="Script" uid="uid://obnmh5eio5ui" path="res://projectile.gd" id="1_a85iw"]
+[ext_resource type="Script" uid="uid://obnmh5eio5ui" path="res://scripts/projectile.gd" id="1_a85iw"]
+
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sweqy"]
 transparency = 1

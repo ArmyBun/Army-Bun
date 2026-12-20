@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c3g083l7ioefc"]
 
-[ext_resource type="PackedScene" uid="uid://cx43c376alo86" path="res://player.tscn" id="1_tsgde"]
-[ext_resource type="PackedScene" uid="uid://bqxaofobgfgt4" path="res://pixel_filter.tscn" id="2_pmfem"]
+[ext_resource type="PackedScene" uid="uid://cx43c376alo86" path="res://scenes/3D/player.tscn" id="1_7k8c1"]
+[ext_resource type="PackedScene" uid="uid://bqxaofobgfgt4" path="res://scenes/2D/pixel_filter.tscn" id="2_lfyvx"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f3sb7"]
 sky_top_color = Color(0.7109375, 0.7006836, 0.7109375, 1)
@@ -102,7 +102,7 @@ mesh = SubResource("BoxMesh_gv5m4")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D4/StaticBody3D" unique_id=564966293]
 shape = SubResource("ConcavePolygonShape3D_f3sb7")
 
-[node name="player" parent="." unique_id=1456324242 instance=ExtResource("1_tsgde")]
+[node name="player" parent="." unique_id=1456324242 instance=ExtResource("1_7k8c1")]
 
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=260335648]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 3, 9.796238)
@@ -112,5 +112,4 @@ mesh = SubResource("BoxMesh_f3sb7")
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -15.116928, 3, -6.0710506)
 mesh = SubResource("BoxMesh_f3sb7")
 
-[node name="Node2D" parent="." unique_id=1250378980 instance=ExtResource("2_pmfem")]
-position = Vector2(251, 405)
+[node name="Node2D" parent="." unique_id=1250378980 instance=ExtResource("2_lfyvx")]

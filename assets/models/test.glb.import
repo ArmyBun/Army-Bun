@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://booeuh6mmrr24"
-path="res://.godot/imported/test.glb-a7b1b0a8ecde7b510ad4fc89d915d8de.scn"
+path="res://.godot/imported/test.glb-80341754b9739d58dc1cf7c0d0f6edca.scn"
 
 [deps]
 
-source_file="res://assets/test.glb"
-dest_files=["res://.godot/imported/test.glb-a7b1b0a8ecde7b510ad4fc89d915d8de.scn"]
+source_file="res://assets/models/test.glb"
+dest_files=["res://.godot/imported/test.glb-80341754b9739d58dc1cf7c0d0f6edca.scn"]
 
 [params]
 
@@ -48,7 +48,7 @@ _subresources={
 "generate/shadow_meshes": 0,
 "lods/normal_merge_angle": 20.0,
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/stenTest.mesh",
+"save_to_file/fallback_path": "res://assets/models/stenTest.mesh",
 "save_to_file/path": "uid://bgupttglhhc7o"
 }
 }

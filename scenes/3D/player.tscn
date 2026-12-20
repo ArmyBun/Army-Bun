@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://cx43c376alo86"]
+
+[ext_resource type="Script" uid="uid://cpehxytbfs52l" path="res://scripts/player.gd" id="1_4flbx"]
+[ext_resource type="PackedScene" uid="uid://doplu2weyricy" path="res://scenes/2D/ui.tscn" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://d13cek027qsti" path="res://scripts/weapon.gd" id="3_i3pqv"]
+[ext_resource type="PackedScene" uid="uid://c7tnojgn2vnu8" path="res://scenes/3D/projectile.tscn" id="4_sweqy"]
+[ext_resource type="ArrayMesh" uid="uid://bgupttglhhc7o" path="res://assets/models/stenTest.mesh" id="5_2hs0m"]
+[ext_resource type="AudioStream" uid="uid://bqxgr2r5m1uep" path="res://assets/audio/effects/stenShoot.mp3" id="6_n287n"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2hs0m"]
+height = 1.3
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1jxqw"]
+height = 1.3
+
+[sub_resource type="Animation" id="Animation_n287n"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D/weaponOneRemTrans:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.12996216, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D/weaponOneRemTrans:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.4960996, -0.8901777)]
+}
+
+[sub_resource type="Animation" id="Animation_egsnw"]
+resource_name = "stenFire"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D/weaponOneRemTrans:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.099999994),
+"transitions": PackedFloat32Array(13.9, 889.60077, 0.1890728),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.12996216, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D/weaponOneRemTrans:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.099999994),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -0.4960996, -0.8901777), Vector3(0, -0.496, -0.69), Vector3(0, -0.496, -0.89)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ar5l5"]
+_data = {
+&"RESET": SubResource("Animation_n287n"),
+&"stenFire": SubResource("Animation_egsnw")
+}
+
+[node name="player" type="CharacterBody3D" unique_id=1456324242 node_paths=PackedStringArray("current_weapon")]
+collision_priority = 0.5
+floor_stop_on_slope = false
+safe_margin = 0.02
+script = ExtResource("1_4flbx")
+current_weapon = NodePath("inventoryManager/weaponOne")
+ground_speed = 8.0
+air_speed = 16.0
+ground_friction = 10.0
+aerial_friction = 9.0
+ground_accel = 12.0
+aerial_accel = 8.0
+
+[node name="ui" parent="." unique_id=657591472 instance=ExtResource("2_onrkg")]
+
+[node name="inventoryManager" type="Node" parent="." unique_id=2012089536]
+
+[node name="weaponOne" type="Node3D" parent="inventoryManager" unique_id=1830648398]
+transform = Transform3D(1, 0, 0, 0, 0.9990768, -0.042960167, 0, 0.042960167, 0.9990768, 0, 0.23674768, -1.1524777)
+script = ExtResource("3_i3pqv")
+attack_time = 0.11
+speed = 90.0
+knockback = 2.0
+projectile = ExtResource("4_sweqy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="inventoryManager/weaponOne" unique_id=1936382276]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, -0.969267, 0.22069764)
+cast_shadow = 0
+mesh = ExtResource("5_2hs0m")
+
+[node name="weaponTwo" type="Node3D" parent="inventoryManager" unique_id=728157870]
+
+[node name="weaponThree" type="Node3D" parent="inventoryManager" unique_id=1938934853]
+
+[node name="Timer" type="Timer" parent="." unique_id=1719501480]
+one_shot = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1544257771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6567309, 0)
+layers = 2
+mesh = SubResource("CapsuleMesh_2hs0m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=644005210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6567309, 0)
+shape = SubResource("CapsuleShape3D_1jxqw")
+
+[node name="head" type="RemoteTransform3D" parent="." unique_id=853740769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7327553, -0.44715828)
+remote_path = NodePath("../Camera3D")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=185797153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7327553, -0.44715828)
+cull_mask = 1048573
+fov = 97.0
+far = 100.0
+
+[node name="weaponOneRemTrans" type="RemoteTransform3D" parent="Camera3D" unique_id=100276794]
+transform = Transform3D(1, 0, 0, 0, 0.9915668, -0.12959662, 0, 0.12959662, 0.9915668, 0, -0.4960996, -0.8901777)
+remote_path = NodePath("../../inventoryManager/weaponOne")
+
+[node name="stenShoot" type="AudioStreamPlayer3D" parent="." unique_id=1755874590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23665571, -4.1039696)
+stream = ExtResource("6_n287n")
+parameters/looping = false
+
+[node name="stenAnim" type="AnimationPlayer" parent="." unique_id=1471563670]
+libraries/ = SubResource("AnimationLibrary_ar5l5")

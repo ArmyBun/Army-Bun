@@ -16,6 +16,8 @@ var FLOOR_COOL = 0
 @onready var camera: Camera3D = $Camera3D
 @onready var head: RemoteTransform3D = $head
 @onready var attack_timer: Timer = $Timer
+@onready var audio = $stenShoot
+@onready var anim = $stenAnim
 
 @export var current_weapon: Weapon
 @export var camera_rotation:Vector2
@@ -46,6 +48,7 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	# Adds Gravity
 	#print(velocity.y)
+	#print(velocity.x)
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
@@ -55,7 +58,7 @@ func _physics_process(delta: float) -> void:
 	# Handles the Bunnyhop
 	if Input.is_action_pressed(&"jump") and is_on_floor():
 		JUMP_HOLD += 1
-		print("Holding")
+		#print("Holding")
 
 	if Input.is_action_just_pressed(&"jump") and not is_on_floor() and JUMP_COUNT < 2:
 		JUMP_COUNT += 1
@@ -65,8 +68,8 @@ func _physics_process(delta: float) -> void:
 		JUMP_COUNT += 1
 		if JUMP_HOLD >= 18:
 			JUMP_HOLD = 18
-		print(JUMP_VELOCITY)
-		print(JUMP_HOLD)
+		#print(JUMP_VELOCITY)
+		#print(JUMP_HOLD)
 		velocity.y = JUMP_VELOCITY + JUMP_HOLD / 1.2
 		JUMP_HOLD = 0
 
@@ -76,7 +79,8 @@ func _physics_process(delta: float) -> void:
 
 	# Handles Movement
 	var input_dir = Input.get_vector(&"strafeLeft", &"strafeRight", &"forward", &"backward")
-	var direction = (camera.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	var direction = Vector3(input_dir.x, 0, input_dir.y).normalized()
+	direction = direction.rotated(Vector3.UP, camera.global_rotation.y)
 
 	var speed = ground_speed if is_on_floor() else air_speed
 	var friction = ground_friction if is_on_floor() else aerial_friction
@@ -104,3 +108,5 @@ func _headbob(time) -> Vector3:
 func fire_weapon():
 	if not attack_timer.is_stopped(): return
 	current_weapon.fire_projectile(camera.global_position, -camera.transform.basis.z)
+	audio.play()
+	anim.play("stenFire")
