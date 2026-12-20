@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bqxaofobgfgt4"]
+
+[ext_resource type="Shader" uid="uid://dhdog0p4ytcs0" path="res://pixel_filter.gdshader" id="1_dppl4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qoksv"]
+shader = ExtResource("1_dppl4")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_i1i4s"]
+size = Vector2(1600, 1200)
+center_offset = Vector3(800, 600, 0)
+orientation = 2
+
+[node name="Node2D" type="Node2D" unique_id=1250378980]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1602460044]
+texture_filter = 1
+material = SubResource("ShaderMaterial_qoksv")
+mesh = SubResource("PlaneMesh_i1i4s")
