@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://c7tnojgn2vnu8"]
+
+[ext_resource type="Script" uid="uid://obnmh5eio5ui" path="res://projectile.gd" id="1_a85iw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sweqy"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.8039216, 0, 0.15686275)
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_akgne"]
+material = SubResource("StandardMaterial3D_sweqy")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a85iw"]
+
+[node name="projectile" type="CharacterBody3D" unique_id=2137319921]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_a85iw")
+
+[node name="projectileMesh" type="MeshInstance3D" parent="." unique_id=1531361105]
+mesh = SubResource("BoxMesh_akgne")
+
+[node name="projectileCollision" type="CollisionShape3D" parent="." unique_id=1667214471]
+shape = SubResource("BoxShape3D_a85iw")
