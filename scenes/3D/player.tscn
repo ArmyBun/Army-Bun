@@ -5,7 +5,8 @@
 [ext_resource type="Script" uid="uid://d13cek027qsti" path="res://scripts/weapon.gd" id="3_i3pqv"]
 [ext_resource type="PackedScene" uid="uid://c7tnojgn2vnu8" path="res://scenes/3D/projectile.tscn" id="4_sweqy"]
 [ext_resource type="ArrayMesh" uid="uid://bgupttglhhc7o" path="res://assets/models/stenTest.mesh" id="5_2hs0m"]
-[ext_resource type="AudioStream" uid="uid://bqxgr2r5m1uep" path="res://assets/audio/effects/stenShoot.mp3" id="6_n287n"]
+[ext_resource type="ArrayMesh" uid="uid://dmldsd5akq6n4" path="res://assets/models/stenMag.mesh" id="6_egsnw"]
+[ext_resource type="AudioStream" uid="uid://cd47xiay5vn4m" path="res://assets/audio/effects/stenShoot.ogg" id="6_n287n"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_2hs0m"]
 height = 1.3
@@ -14,7 +15,7 @@ height = 1.3
 height = 1.3
 
 [sub_resource type="Animation" id="Animation_n287n"]
-length = 0.001
+length = 0.13333334
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -80,29 +81,33 @@ floor_stop_on_slope = false
 safe_margin = 0.02
 script = ExtResource("1_4flbx")
 current_weapon = NodePath("inventoryManager/weaponOne")
-ground_speed = 8.0
+ground_speed = 10.0
 air_speed = 16.0
-ground_friction = 10.0
-aerial_friction = 9.0
-ground_accel = 12.0
-aerial_accel = 8.0
+ground_friction = 4.0
+aerial_friction = 3.0
+ground_accel = 8.0
+aerial_accel = 6.0
 
 [node name="ui" parent="." unique_id=657591472 instance=ExtResource("2_onrkg")]
 
 [node name="inventoryManager" type="Node" parent="." unique_id=2012089536]
 
 [node name="weaponOne" type="Node3D" parent="inventoryManager" unique_id=1830648398]
-transform = Transform3D(1, 0, 0, 0, 0.9990768, -0.042960167, 0, 0.042960167, 0.9990768, 0, 0.23674768, -1.1524777)
+transform = Transform3D(1, 0, 0, 0, 0.99156666, -0.1295966, 0, 0.1295966, 0.99156666, 0, 0.23665571, -1.3373361)
 script = ExtResource("3_i3pqv")
 attack_time = 0.11
 speed = 90.0
 knockback = 2.0
 projectile = ExtResource("4_sweqy")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="inventoryManager/weaponOne" unique_id=1936382276]
+[node name="stenGun" type="MeshInstance3D" parent="inventoryManager/weaponOne" unique_id=1936382276]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, -0.969267, 0.22069764)
 cast_shadow = 0
 mesh = ExtResource("5_2hs0m")
+
+[node name="stenMag" type="MeshInstance3D" parent="inventoryManager/weaponOne" unique_id=656868418]
+transform = Transform3D(0.01, 0, 0, 0, 0.009999999, 0, 0, 0, 0.009999999, 0, -0.969, 0.221)
+mesh = ExtResource("6_egsnw")
 
 [node name="weaponTwo" type="Node3D" parent="inventoryManager" unique_id=728157870]
 
@@ -131,13 +136,18 @@ fov = 97.0
 far = 100.0
 
 [node name="weaponOneRemTrans" type="RemoteTransform3D" parent="Camera3D" unique_id=100276794]
-transform = Transform3D(1, 0, 0, 0, 0.9915668, -0.12959662, 0, 0.12959662, 0.9915668, 0, -0.4960996, -0.8901777)
+transform = Transform3D(1, 0, 0, 0, 0.9915666, -0.12959659, 0, 0.12959659, 0.9915666, 0, -0.4960996, -0.8901777)
 remote_path = NodePath("../../inventoryManager/weaponOne")
 
 [node name="stenShoot" type="AudioStreamPlayer3D" parent="." unique_id=1755874590]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23665571, -4.1039696)
 stream = ExtResource("6_n287n")
+max_db = 0.7
+pitch_scale = 1.11
 parameters/looping = false
 
-[node name="stenAnim" type="AnimationPlayer" parent="." unique_id=1471563670]
+[node name="stenFire" type="AnimationPlayer" parent="." unique_id=1471563670]
 libraries/ = SubResource("AnimationLibrary_ar5l5")
+clear_cache_on_stop = false
+
+[node name="stenReload" type="AnimationPlayer" parent="." unique_id=50014893]

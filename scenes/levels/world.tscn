@@ -2,11 +2,28 @@
 
 [ext_resource type="PackedScene" uid="uid://cx43c376alo86" path="res://scenes/3D/player.tscn" id="1_7k8c1"]
 [ext_resource type="PackedScene" uid="uid://bqxaofobgfgt4" path="res://scenes/2D/pixel_filter.tscn" id="2_lfyvx"]
+[ext_resource type="ArrayMesh" uid="uid://cnn3k73chus1p" path="res://assets/models/angel/helmet.mesh" id="3_btahq"]
+[ext_resource type="ArrayMesh" uid="uid://d4kixtkf6what" path="res://assets/models/angel/body.mesh" id="4_px3xn"]
+[ext_resource type="ArrayMesh" uid="uid://c8lema507yi7o" path="res://assets/models/angel/armL.mesh" id="5_8cjxf"]
+[ext_resource type="ArrayMesh" uid="uid://bhq5ksgmwvrv0" path="res://assets/models/angel/armR.mesh" id="6_jtmcs"]
+[ext_resource type="ArrayMesh" uid="uid://c3ecsfsitroqk" path="res://assets/models/angel/bootL.mesh" id="7_3lsws"]
+[ext_resource type="ArrayMesh" uid="uid://0v0ivio3thny" path="res://assets/models/angel/bootR.mesh" id="8_yywnm"]
+[ext_resource type="ArrayMesh" uid="uid://dtkhmldujghxf" path="res://assets/models/angel/collar.mesh" id="9_rny25"]
+[ext_resource type="ArrayMesh" uid="uid://bk78p2kcuybsf" path="res://assets/models/angel/head.mesh" id="10_gc5je"]
+[ext_resource type="ArrayMesh" uid="uid://dmrr50rxobuxa" path="res://assets/models/angel/legL.mesh" id="11_yxm4g"]
+[ext_resource type="ArrayMesh" uid="uid://pxpq3t6ufnd7" path="res://assets/models/angel/legR.mesh" id="12_ues0t"]
+[ext_resource type="ArrayMesh" uid="uid://ca1g7se0v7ukt" path="res://assets/models/angel/dress.mesh" id="13_0e0f6"]
+[ext_resource type="ArrayMesh" uid="uid://dh7spw8srvcsn" path="res://assets/models/angel/panties.mesh" id="14_68ntl"]
+[ext_resource type="ArrayMesh" uid="uid://dvxjadbwsqi33" path="res://assets/models/angel/nose.mesh" id="15_jjsu1"]
+[ext_resource type="ArrayMesh" uid="uid://b6vh7t44evkvy" path="res://assets/models/angel/tail.mesh" id="16_c1wn0"]
+[ext_resource type="ArrayMesh" uid="uid://biafphvy4lu2w" path="res://assets/models/angel/earL.mesh" id="17_rm5ru"]
+[ext_resource type="ArrayMesh" uid="uid://b5wwc4jne8rie" path="res://assets/models/angel/earR.mesh" id="18_ocgkh"]
+[ext_resource type="ArrayMesh" uid="uid://r5ohncwacanw" path="res://assets/models/angel/hair.mesh" id="19_6gyxr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f3sb7"]
 sky_top_color = Color(0.7109375, 0.7006836, 0.7109375, 1)
 sky_horizon_color = Color(0.61787283, 0.33551988, 0.5806179, 1)
-ground_bottom_color = Color(0.2, 0.03529412, 0.5254902, 1)
+ground_bottom_color = Color(0.51171875, 0.28399053, 0.32417786, 1)
 ground_horizon_color = Color(0.61787283, 0.33551988, 0.5806179, 1)
 use_debanding = false
 
@@ -18,11 +35,10 @@ radiance_size = 0
 background_mode = 2
 background_energy_multiplier = 1.33
 sky = SubResource("Sky_fj7yv")
-ambient_light_source = 3
 reflected_light_source = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m6e0p"]
-albedo_color = Color(0.63671875, 0.5217557, 0.22992624, 1)
+albedo_color = Color(0.7265625, 0.6583291, 0.45362896, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_gv5m4"]
 material = SubResource("StandardMaterial3D_m6e0p")
@@ -113,3 +129,57 @@ transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -15.116928, 3, -6.0710506)
 mesh = SubResource("BoxMesh_f3sb7")
 
 [node name="Node2D" parent="." unique_id=1250378980 instance=ExtResource("2_lfyvx")]
+
+[node name="angel" type="Node3D" parent="." unique_id=804964841]
+transform = Transform3D(0.004, 0, 0, 0, 0.004, 0, 0, 0, 0.004, 0, 0, -11.853342)
+
+[node name="helmet" type="MeshInstance3D" parent="angel" unique_id=809041865]
+mesh = ExtResource("3_btahq")
+
+[node name="body" type="MeshInstance3D" parent="angel" unique_id=1842598757]
+mesh = ExtResource("4_px3xn")
+
+[node name="armL" type="MeshInstance3D" parent="angel" unique_id=1189245007]
+mesh = ExtResource("5_8cjxf")
+
+[node name="armR" type="MeshInstance3D" parent="angel" unique_id=874457291]
+mesh = ExtResource("6_jtmcs")
+
+[node name="bootL" type="MeshInstance3D" parent="angel" unique_id=1917262610]
+mesh = ExtResource("7_3lsws")
+
+[node name="bootR" type="MeshInstance3D" parent="angel" unique_id=1681656973]
+mesh = ExtResource("8_yywnm")
+
+[node name="collar" type="MeshInstance3D" parent="angel" unique_id=833169443]
+mesh = ExtResource("9_rny25")
+
+[node name="head" type="MeshInstance3D" parent="angel" unique_id=614738053]
+mesh = ExtResource("10_gc5je")
+
+[node name="legL" type="MeshInstance3D" parent="angel" unique_id=814798221]
+mesh = ExtResource("11_yxm4g")
+
+[node name="legR" type="MeshInstance3D" parent="angel" unique_id=1845508591]
+mesh = ExtResource("12_ues0t")
+
+[node name="dress" type="MeshInstance3D" parent="angel" unique_id=697607323]
+mesh = ExtResource("13_0e0f6")
+
+[node name="panties" type="MeshInstance3D" parent="angel" unique_id=2056605906]
+mesh = ExtResource("14_68ntl")
+
+[node name="nose" type="MeshInstance3D" parent="angel" unique_id=185673249]
+mesh = ExtResource("15_jjsu1")
+
+[node name="tail" type="MeshInstance3D" parent="angel" unique_id=440229405]
+mesh = ExtResource("16_c1wn0")
+
+[node name="earL" type="MeshInstance3D" parent="angel" unique_id=1150759146]
+mesh = ExtResource("17_rm5ru")
+
+[node name="earR" type="MeshInstance3D" parent="angel" unique_id=1250274129]
+mesh = ExtResource("18_ocgkh")
+
+[node name="hair" type="MeshInstance3D" parent="angel" unique_id=1443766515]
+mesh = ExtResource("19_6gyxr")

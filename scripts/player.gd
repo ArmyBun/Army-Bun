@@ -17,7 +17,8 @@ var FLOOR_COOL = 0
 @onready var head: RemoteTransform3D = $head
 @onready var attack_timer: Timer = $Timer
 @onready var audio = $stenShoot
-@onready var anim = $stenAnim
+@onready var anim = $stenFire
+@onready var reload = $stenReload
 
 @export var current_weapon: Weapon
 @export var camera_rotation:Vector2
@@ -73,7 +74,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY + JUMP_HOLD / 1.2
 		JUMP_HOLD = 0
 
-	#Handles Shooting
+	# Handles Shooting, also see func at bottom
 	if Input.is_action_pressed(&"shoot"):
 		fire_weapon()
 

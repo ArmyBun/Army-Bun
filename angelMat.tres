@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bklr3n7jvc1p8"]
+
+[ext_resource type="Texture2D" uid="uid://cb5fclbvibpcr" path="res://assets/textures/angelTexture.png" id="1_btlpd"]
+
+[resource]
+resource_name = "material_0"
+disable_specular_occlusion = true
+albedo_color = Color(0.735357, 0.735357, 0.735357, 1)
+albedo_texture = ExtResource("1_btlpd")
+metallic_specular = 0.0
+texture_filter = 0
