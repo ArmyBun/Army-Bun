@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-
+#region playerVariables
 const SPEED = 8.0
 const JUMP_VELOCITY = 8
 const SENSITIVITY = 0.02
@@ -32,6 +32,9 @@ var FLOOR_COOL = 0
 @export var ground_accel:float
 @export var aerial_accel:float
 
+#endregion
+
+#region playerPhysicsInput
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -92,12 +95,16 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = lerp(velocity.x, 0.0, delta * friction)
 		velocity.z = lerp(velocity.z, 0.0, delta * friction)
-  
+
 	# Handles Head Bob
 	t_bob += delta * velocity.length() * float(is_on_floor())
 	head.transform.origin = _headbob(t_bob)
 	
 	move_and_slide()
+
+#endregion
+
+#region playerOtherFuncs
 
 func _headbob(time) -> Vector3:
 	var pos = Vector3.ZERO
@@ -106,8 +113,12 @@ func _headbob(time) -> Vector3:
 	pos.y += 1.3
 	return pos
 
+
+
 func fire_weapon():
 	if not attack_timer.is_stopped(): return
 	current_weapon.fire_projectile(camera.global_position, -camera.transform.basis.z)
 	audio.play()
 	anim.play("stenFire")
+	
+	#endregion

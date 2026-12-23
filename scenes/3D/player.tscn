@@ -93,7 +93,7 @@ aerial_accel = 6.0
 [node name="inventoryManager" type="Node" parent="." unique_id=2012089536]
 
 [node name="weaponOne" type="Node3D" parent="inventoryManager" unique_id=1830648398]
-transform = Transform3D(1, 0, 0, 0, 0.99156666, -0.1295966, 0, 0.1295966, 0.99156666, 0, 0.23665571, -1.3373361)
+transform = Transform3D(1, 0, 0, 0, 0.9915666, -0.12959659, 0, 0.12959659, 0.9915666, 0, 0.23665571, -1.3373361)
 script = ExtResource("3_i3pqv")
 attack_time = 0.11
 speed = 90.0
@@ -136,7 +136,7 @@ fov = 97.0
 far = 100.0
 
 [node name="weaponOneRemTrans" type="RemoteTransform3D" parent="Camera3D" unique_id=100276794]
-transform = Transform3D(1, 0, 0, 0, 0.9915666, -0.12959659, 0, 0.12959659, 0.9915666, 0, -0.4960996, -0.8901777)
+transform = Transform3D(1, 0, 0, 0, 0.99156654, -0.12959659, 0, 0.12959659, 0.99156654, 0, -0.4960996, -0.8901777)
 remote_path = NodePath("../../inventoryManager/weaponOne")
 
 [node name="stenShoot" type="AudioStreamPlayer3D" parent="." unique_id=1755874590]
