@@ -18,7 +18,6 @@ var FLOOR_COOL = 0
 @onready var attack_timer: Timer = $Timer
 @onready var audio = $stenShoot
 @onready var anim = $stenFire
-@onready var reload = $stenReload
 
 @export var current_weapon: Weapon
 @export var camera_rotation:Vector2

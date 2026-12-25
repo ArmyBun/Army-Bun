@@ -4,53 +4,65 @@
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_m6e0p"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ar5l5"]
+bg_color = Color(0.9490196, 0.46666667, 0.69803923, 1)
+border_width_left = 8
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 8
+border_color = Color(0.78039217, 0.15294118, 0.5764706, 1)
+corner_detail = 1
+anti_aliasing = false
+
 [node name="UI" type="CanvasLayer" unique_id=657591472]
 script = ExtResource("1_fyqef")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1979163710]
 sprite_frames = SubResource("SpriteFrames_m6e0p")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=456997511]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=327958566]
+texture_filter = 1
+texture_repeat = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -140.0
+offset_top = -160.0
 grow_horizontal = 2
 grow_vertical = 0
+offset_transform_enabled = true
 mouse_filter = 2
-color = Color(0.9490196, 0.46666667, 0.69803923, 1)
+theme_override_styles/panel = SubResource("StyleBoxFlat_ar5l5")
 
-[node name="Node2D" type="Node2D" parent="." unique_id=2020110935]
-
-[node name="crosshairMid" type="ColorRect" parent="Node2D" unique_id=20526822]
+[node name="crosshairVer" type="ColorRect" parent="." unique_id=20526822]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 797.0
-offset_top = 582.0
-offset_right = 803.0
-offset_bottom = 618.0
+offset_left = -1.5
+offset_top = -18.0
+offset_right = 1.5
+offset_bottom = 18.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(1.5, 18)
 mouse_filter = 2
 color = Color(1, 0.8082754, 0.25420284, 1)
 
-[node name="crosshairMid2" type="ColorRect" parent="Node2D" unique_id=489764539]
+[node name="crosshairHor" type="ColorRect" parent="." unique_id=1536859978]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 797.0
-offset_top = 582.0
-offset_right = 803.0
-offset_bottom = 618.0
+offset_left = -1.5
+offset_top = -18.0
+offset_right = 1.5
+offset_bottom = 18.0
 grow_horizontal = 2
 grow_vertical = 2
 rotation = 1.5707964
-pivot_offset = Vector2(3, 18)
+pivot_offset = Vector2(1.5, 18)
 mouse_filter = 2
 color = Color(1, 0.8082754, 0.25420284, 1)

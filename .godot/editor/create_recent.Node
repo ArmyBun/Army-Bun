@@ -1,3 +1,6 @@
+Panel
+HBoxContainer
+PanelContainer
 Node2D
 MeshInstance3D
 Node3D

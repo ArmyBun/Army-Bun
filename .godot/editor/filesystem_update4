@@ -1,8 +1,7 @@
-res://assets/models/weapons/lowbolt.mesh
-res://assets/models/weapons/lowsten.mesh
-res://assets/models/weapons/lowmag.mesh
-res://scenes/3D/player.tscn
-res://scripts/pixel_filter.gdshader
-res://scripts/player.gd
 res://scenes/levels/test_level.tscn
+res://scripts/pixel_filter.gdshader
+res://scenes/3D/player.tscn
 res://scenes/2D/ui.tscn
+res://scripts/player.gd
+res://scripts/weapon.gd
+res://scenes/2D/pixel_filter.tscn
