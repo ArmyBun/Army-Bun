@@ -1,15 +1,15 @@
 6d3b77f294a95ad2bb592a87da89201d
-::res://::1797988460
+::res://::1798161390
 README.md::TextFile::-1::1797764176::0::1::::<><><>0<>0<><>::
 ::res://assets/::1797851673
 ::res://assets/audio/::1797766465
 ::res://assets/audio/effects/::1797850497
 stenShoot.ogg::AudioStreamOggVorbis::5045259291514555042::1797850035::1797850456::1::::<><><>0<>0<>ed7112944fc4c6dca359676a0b265e7d<>res://.godot/imported/stenShoot.ogg-856b75b386ac63e39b653c21cc413f29.oggvorbisstr::
 ::res://assets/audio/music/::1797766458
-::res://assets/materials/::1797988441
+::res://assets/materials/::1798161205
 angelMat.tres::StandardMaterial3D::3112100199148833671::1797968900::0::1::::<><><>0<>0<><>::uid://cb5fclbvibpcr::::res://assets/textures/angelTexture.png
-dBlueMetal.tres::StandardMaterial3D::5554072081986772125::1797852056::0::1::::<><><>0<>0<><>::
-::res://assets/models/::1797967416
+dBlueMetal.tres::StandardMaterial3D::5554072081986772125::1798161205::0::1::::<><><>0<>0<><>::
+::res://assets/models/::1798162936
 stenMag.mesh::ArrayMesh::8024450829227148275::1797852101::0::1::::<><><>0<>0<><>::uid://cleo0xvhrxfir::::res://assets/materials/dBlueMetal.tres
 stenTest.mesh::ArrayMesh::2849786993300082654::1797852101::0::1::::<><><>0<>0<><>::uid://cleo0xvhrxfir::::res://assets/materials/dBlueMetal.tres
 ::res://assets/models/angel/::1797968458
@@ -30,8 +30,10 @@ legR.mesh::ArrayMesh::1101254171948360386::1797968458::0::1::::<><><>0<>0<><>::u
 nose.mesh::ArrayMesh::8681255068895383572::1797968458::0::1::::<><><>0<>0<><>::uid://bklr3n7jvc1p8::::res://angelMat.tres
 panties.mesh::ArrayMesh::7717764944787445041::1797968458::0::1::::<><><>0<>0<><>::uid://bklr3n7jvc1p8::::res://angelMat.tres
 tail.mesh::ArrayMesh::4606109977728473298::1797968458::0::1::::<><><>0<>0<><>::uid://bklr3n7jvc1p8::::res://angelMat.tres
-::res://assets/models/glb files (DELETE BY END/::1797967656
+::res://assets/models/glb files (DELETE BY END/::1798162929
 angel.glb::PackedScene::2944496030156474212::1797966898::1797967656::1::::<><><>0<>0<>f44aa258d1aab3d6a8df8fbde13b02a6<>res://.godot/imported/angel.glb-3a5563e53535c8ae51a8e271dc65a43c.scn::uid://cnn3k73chus1p::::res://assets/models/angel/helmet.mesh<>uid://r5ohncwacanw::::res://assets/models/angel/hair.mesh<>uid://bk78p2kcuybsf::::res://assets/models/angel/head.mesh<>uid://dvxjadbwsqi33::::res://assets/models/angel/nose.mesh<>uid://b5wwc4jne8rie::::res://assets/models/angel/earR.mesh<>uid://biafphvy4lu2w::::res://assets/models/angel/earL.mesh<>uid://dtkhmldujghxf::::res://assets/models/angel/collar.mesh<>uid://d4kixtkf6what::::res://assets/models/angel/body.mesh<>uid://bhq5ksgmwvrv0::::res://assets/models/angel/armR.mesh<>uid://c8lema507yi7o::::res://assets/models/angel/armL.mesh<>uid://ca1g7se0v7ukt::::res://assets/models/angel/dress.mesh<>uid://dh7spw8srvcsn::::res://assets/models/angel/panties.mesh<>uid://b6vh7t44evkvy::::res://assets/models/angel/tail.mesh<>uid://pxpq3t6ufnd7::::res://assets/models/angel/legR.mesh<>uid://dmrr50rxobuxa::::res://assets/models/angel/legL.mesh<>uid://0v0ivio3thny::::res://assets/models/angel/bootR.mesh<>uid://c3ecsfsitroqk::::res://assets/models/angel/bootL.mesh
+lowsten.glb::PackedScene::7183412982586138973::1798162695::1798162943::1::::<><><>0<>0<>d42bf9e0a6d1fe2ae86636e22f334617<>res://.godot/imported/lowsten.glb-8ebe1deb583217f8b6beca322f3e3fb9.scn::
+::res://assets/models/weapons/::1798162934
 ::res://assets/textures/::1797968187
 angelTexture.png::CompressedTexture2D::4905269280464217209::1797965242::1797968187::1::::<><><>0<>0<>43ac140a86e99b0dc0ddee95e97b65c5<>res://.godot/imported/angelTexture.png-ec0a5a16896877633863a875d37ae23f.s3tc.ctex::
 icon.svg::CompressedTexture2D::7945271666200180053::1797764176::1797773558::1::::<><><>0<>0<>a48b6b9f529f76396fcc6cd8f1a6e866<>res://.godot/imported/icon.svg-958a189a5c2fe57391e3d9b3ea181aa4.ctex::
@@ -39,15 +41,16 @@ icon.svg::CompressedTexture2D::7945271666200180053::1797764176::1797773558::1:::
 ::res://scenes/2D/::1797968940
 pixel_filter.tscn::PackedScene::3556948155657332707::1797968940::0::1::::<><><>0<>0<><>::uid://dhdog0p4ytcs0::::res://scripts/pixel_filter.gdshader
 ui.tscn::PackedScene::8173576583451824516::1797968940::0::1::::<><><>0<>0<><>::uid://da1h2jteehcis::::res://scripts/ui.gd
-::res://scenes/3D/::1797969130
-player.tscn::PackedScene::6448756894810444401::1797969130::0::1::::<><><>0<>0<><>::uid://cpehxytbfs52l::::res://scripts/player.gd<>uid://doplu2weyricy::::res://scenes/2D/ui.tscn<>uid://d13cek027qsti::::res://scripts/weapon.gd<>uid://c7tnojgn2vnu8::::res://scenes/3D/projectile.tscn<>uid://bgupttglhhc7o::::res://assets/models/stenTest.mesh<>uid://dmldsd5akq6n4::::res://assets/models/stenMag.mesh<>uid://cd47xiay5vn4m::::res://assets/audio/effects/stenShoot.ogg
+::res://scenes/3D/::1798161673
+player.tscn::PackedScene::6448756894810444401::1798161673::0::1::::<><><>0<>0<><>::uid://cpehxytbfs52l::::res://scripts/player.gd<>uid://doplu2weyricy::::res://scenes/2D/ui.tscn<>uid://d13cek027qsti::::res://scripts/weapon.gd<>uid://c7tnojgn2vnu8::::res://scenes/3D/projectile.tscn<>uid://bgupttglhhc7o::::res://assets/models/stenTest.mesh<>uid://dmldsd5akq6n4::::res://assets/models/stenMag.mesh<>uid://cd47xiay5vn4m::::res://assets/audio/effects/stenShoot.ogg
 projectile.tscn::PackedScene::7058922345757567221::1797773378::0::1::::<><><>0<>0<><>::uid://obnmh5eio5ui::::res://scripts/projectile.gd
-::res://scenes/levels/::1797969101
-world.tscn::PackedScene::6752093600905322604::1797969101::0::1::::<><><>0<>0<><>::uid://cx43c376alo86::::res://scenes/3D/player.tscn<>uid://bqxaofobgfgt4::::res://scenes/2D/pixel_filter.tscn<>uid://cnn3k73chus1p::::res://assets/models/angel/helmet.mesh<>uid://d4kixtkf6what::::res://assets/models/angel/body.mesh<>uid://c8lema507yi7o::::res://assets/models/angel/armL.mesh<>uid://bhq5ksgmwvrv0::::res://assets/models/angel/armR.mesh<>uid://c3ecsfsitroqk::::res://assets/models/angel/bootL.mesh<>uid://0v0ivio3thny::::res://assets/models/angel/bootR.mesh<>uid://dtkhmldujghxf::::res://assets/models/angel/collar.mesh<>uid://bk78p2kcuybsf::::res://assets/models/angel/head.mesh<>uid://dmrr50rxobuxa::::res://assets/models/angel/legL.mesh<>uid://pxpq3t6ufnd7::::res://assets/models/angel/legR.mesh<>uid://ca1g7se0v7ukt::::res://assets/models/angel/dress.mesh<>uid://dh7spw8srvcsn::::res://assets/models/angel/panties.mesh<>uid://dvxjadbwsqi33::::res://assets/models/angel/nose.mesh<>uid://b6vh7t44evkvy::::res://assets/models/angel/tail.mesh<>uid://biafphvy4lu2w::::res://assets/models/angel/earL.mesh<>uid://b5wwc4jne8rie::::res://assets/models/angel/earR.mesh<>uid://r5ohncwacanw::::res://assets/models/angel/hair.mesh
-::res://scripts/::1797968458
+::res://scenes/levels/::1798162199
+test_level.tscn::PackedScene::9007345950118330075::1798162199::0::1::::<><><>0<>0<><>::uid://cx43c376alo86::::res://scenes/3D/player.tscn<>uid://bqxaofobgfgt4::::res://scenes/2D/pixel_filter.tscn
+world.tscn::PackedScene::6752093600905322604::1798162199::0::1::::<><><>0<>0<><>::uid://cx43c376alo86::::res://scenes/3D/player.tscn<>uid://bqxaofobgfgt4::::res://scenes/2D/pixel_filter.tscn<>uid://cnn3k73chus1p::::res://assets/models/angel/helmet.mesh<>uid://d4kixtkf6what::::res://assets/models/angel/body.mesh<>uid://c8lema507yi7o::::res://assets/models/angel/armL.mesh<>uid://bhq5ksgmwvrv0::::res://assets/models/angel/armR.mesh<>uid://c3ecsfsitroqk::::res://assets/models/angel/bootL.mesh<>uid://0v0ivio3thny::::res://assets/models/angel/bootR.mesh<>uid://dtkhmldujghxf::::res://assets/models/angel/collar.mesh<>uid://bk78p2kcuybsf::::res://assets/models/angel/head.mesh<>uid://dmrr50rxobuxa::::res://assets/models/angel/legL.mesh<>uid://pxpq3t6ufnd7::::res://assets/models/angel/legR.mesh<>uid://ca1g7se0v7ukt::::res://assets/models/angel/dress.mesh<>uid://dh7spw8srvcsn::::res://assets/models/angel/panties.mesh<>uid://dvxjadbwsqi33::::res://assets/models/angel/nose.mesh<>uid://b6vh7t44evkvy::::res://assets/models/angel/tail.mesh<>uid://biafphvy4lu2w::::res://assets/models/angel/earL.mesh<>uid://b5wwc4jne8rie::::res://assets/models/angel/earR.mesh<>uid://r5ohncwacanw::::res://assets/models/angel/hair.mesh
+::res://scripts/::1798161295
 character_body_3d.gd::GDScript::5025306744571520716::1797764176::0::1::::<>RefCounted<><>0<>0<><>::
-pixel_filter.gdshader::Shader::7657639180076137981::1797968458::0::1::::<><><>0<>0<><>::
-player.gd::GDScript::5834398915146652377::1797851103::0::1::::<>CharacterBody3D<><>0<>0<><>::
+pixel_filter.gdshader::Shader::7657639180076137981::1798161295::0::1::::<><><>0<>0<><>::
+player.gd::GDScript::5834398915146652377::1797989040::0::1::::<>CharacterBody3D<><>0<>0<><>::
 projectile.gd::GDScript::985519353319937432::1797764176::0::1::::Projectile<>CharacterBody3D<><>0<>0<><>::
 ui.gd::GDScript::7213409610318454754::1797764176::0::1::::<>CanvasLayer<><>0<>0<><>::
 weapon.gd::GDScript::9042103705066752758::1797764176::0::1::::Weapon<>Node3D<><>0<>0<><>::

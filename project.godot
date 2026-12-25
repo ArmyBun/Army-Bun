@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="armyBun"
-run/main_scene="uid://c3g083l7ioefc"
+run/main_scene="uid://d1lhw3u1g1a8j"
 config/features=PackedStringArray("4.8", "Forward Plus")
 run/max_fps=30
 config/icon="res://assets/textures/icon.svg"

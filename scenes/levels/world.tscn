@@ -21,10 +21,10 @@
 [ext_resource type="ArrayMesh" uid="uid://r5ohncwacanw" path="res://assets/models/angel/hair.mesh" id="19_6gyxr"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f3sb7"]
-sky_top_color = Color(0.7109375, 0.7006836, 0.7109375, 1)
-sky_horizon_color = Color(0.61787283, 0.33551988, 0.5806179, 1)
-ground_bottom_color = Color(0.51171875, 0.28399053, 0.32417786, 1)
-ground_horizon_color = Color(0.61787283, 0.33551988, 0.5806179, 1)
+sky_top_color = Color(0.78039217, 0.46242127, 0.63450277, 1)
+sky_horizon_color = Color(0.37254903, 0.3372549, 0.5803922, 1)
+ground_bottom_color = Color(0.76862746, 0.12941177, 0.21568628, 1)
+ground_horizon_color = Color(0.37254903, 0.3372549, 0.5803922, 1)
 use_debanding = false
 
 [sub_resource type="Sky" id="Sky_fj7yv"]
@@ -33,7 +33,7 @@ radiance_size = 0
 
 [sub_resource type="Environment" id="Environment_tlwt5"]
 background_mode = 2
-background_energy_multiplier = 1.33
+background_color = Color(1, 0.097258925, 0.45021588, 1)
 sky = SubResource("Sky_fj7yv")
 reflected_light_source = 1
 

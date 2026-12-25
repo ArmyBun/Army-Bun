@@ -4,9 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://doplu2weyricy" path="res://scenes/2D/ui.tscn" id="2_onrkg"]
 [ext_resource type="Script" uid="uid://d13cek027qsti" path="res://scripts/weapon.gd" id="3_i3pqv"]
 [ext_resource type="PackedScene" uid="uid://c7tnojgn2vnu8" path="res://scenes/3D/projectile.tscn" id="4_sweqy"]
-[ext_resource type="ArrayMesh" uid="uid://bgupttglhhc7o" path="res://assets/models/stenTest.mesh" id="5_2hs0m"]
-[ext_resource type="ArrayMesh" uid="uid://dmldsd5akq6n4" path="res://assets/models/stenMag.mesh" id="6_egsnw"]
+[ext_resource type="ArrayMesh" uid="uid://xlgle83p5xj0" path="res://assets/models/weapons/lowsten.mesh" id="5_egsnw"]
+[ext_resource type="ArrayMesh" uid="uid://dynio3st30wap" path="res://assets/models/weapons/lowmag.mesh" id="6_ar5l5"]
 [ext_resource type="AudioStream" uid="uid://cd47xiay5vn4m" path="res://assets/audio/effects/stenShoot.ogg" id="6_n287n"]
+[ext_resource type="ArrayMesh" uid="uid://cjj3qxjauvobl" path="res://assets/models/weapons/lowbolt.mesh" id="7_ar5l5"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_2hs0m"]
 height = 1.3
@@ -16,30 +17,6 @@ height = 1.3
 
 [sub_resource type="Animation" id="Animation_n287n"]
 length = 0.13333334
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Camera3D/weaponOneRemTrans:rotation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0.12996216, 0, 0)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Camera3D/weaponOneRemTrans:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(0, -0.4960996, -0.8901777)]
-}
 
 [sub_resource type="Animation" id="Animation_egsnw"]
 resource_name = "stenFire"
@@ -93,7 +70,7 @@ aerial_accel = 6.0
 [node name="inventoryManager" type="Node" parent="." unique_id=2012089536]
 
 [node name="weaponOne" type="Node3D" parent="inventoryManager" unique_id=1830648398]
-transform = Transform3D(1, 0, 0, 0, 0.9915664, -0.12959658, 0, 0.12959658, 0.9915664, 0, 0.23665571, -1.3373361)
+transform = Transform3D(1, 0, 0, 0, 0.9999996, 0, 0, 0, 0.9999996, 0, 0.36978602, -1.3373361)
 script = ExtResource("3_i3pqv")
 attack_time = 0.11
 speed = 90.0
@@ -103,12 +80,17 @@ projectile = ExtResource("4_sweqy")
 [node name="stenGun" type="MeshInstance3D" parent="inventoryManager/weaponOne" unique_id=1936382276]
 transform = Transform3D(0.01, 0, 0, 0, 0.01, 0, 0, 0, 0.01, 0, -0.969267, 0.22069764)
 cast_shadow = 0
-mesh = ExtResource("5_2hs0m")
+mesh = ExtResource("5_egsnw")
 
 [node name="stenMag" type="MeshInstance3D" parent="inventoryManager/weaponOne" unique_id=656868418]
 transform = Transform3D(0.01, 0, 0, 0, 0.009999999, 0, 0, 0, 0.009999999, 0, -0.969, 0.221)
 cast_shadow = 0
-mesh = ExtResource("6_egsnw")
+mesh = ExtResource("6_ar5l5")
+
+[node name="stenMag2" type="MeshInstance3D" parent="inventoryManager/weaponOne" unique_id=2018305863]
+transform = Transform3D(0.01, 0, 0, 0, 0.009999999, 0, 0, 0, 0.009999999, 0, -0.969, 0.221)
+cast_shadow = 0
+mesh = ExtResource("7_ar5l5")
 
 [node name="weaponTwo" type="Node3D" parent="inventoryManager" unique_id=728157870]
 
@@ -131,13 +113,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7327553, -0.44715828)
 remote_path = NodePath("../Camera3D")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=185797153]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7327553, -0.44715828)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95217776, -0.44715828)
 cull_mask = 1048573
 fov = 97.0
 far = 100.0
 
 [node name="weaponOneRemTrans" type="RemoteTransform3D" parent="Camera3D" unique_id=100276794]
-transform = Transform3D(1, 0, 0, 0, 0.9915664, -0.12959658, 0, 0.12959658, 0.9915664, 0, -0.4960996, -0.8901777)
+transform = Transform3D(1, 0, 0, 0, 0.9999996, 0, 0, 0, 0.9999996, 0, -0.58239174, -0.8901778)
 remote_path = NodePath("../../inventoryManager/weaponOne")
 
 [node name="stenShoot" type="AudioStreamPlayer3D" parent="." unique_id=1755874590]

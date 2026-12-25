@@ -4,9 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://bqxaofobgfgt4" path="res://scenes/2D/pixel_filter.tscn" id="2_qgrpf"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f3sb7"]
-sky_top_color = Color(0.7109375, 0.7006836, 0.7109375, 1)
+sky_top_color = Color(0.70980394, 0.47446963, 0.60954756, 1)
 sky_horizon_color = Color(0.61787283, 0.33551988, 0.5806179, 1)
-ground_bottom_color = Color(0.51171875, 0.28399053, 0.32417786, 1)
+ground_bottom_color = Color(0.75686276, 0.28235295, 0.3254902, 1)
 ground_horizon_color = Color(0.61787283, 0.33551988, 0.5806179, 1)
 use_debanding = false
 
@@ -16,7 +16,6 @@ radiance_size = 0
 
 [sub_resource type="Environment" id="Environment_tlwt5"]
 background_mode = 2
-background_energy_multiplier = 1.33
 sky = SubResource("Sky_fj7yv")
 reflected_light_source = 1
 
@@ -54,10 +53,13 @@ environment = SubResource("Environment_tlwt5")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1099885081]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_color = Color(1, 1, 0.7529412, 1)
+light_indirect_energy = 0.0
 light_volumetric_fog_energy = 0.0
 light_specular = 0.0
 light_bake_mode = 0
 shadow_enabled = true
+shadow_blur = 0.0
 
 [node name="zfloor" type="MeshInstance3D" parent="." unique_id=1130986738]
 transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 0, 0)

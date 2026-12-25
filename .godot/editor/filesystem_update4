@@ -1,3 +1,11 @@
 res://scenes/3D/player.tscn
 res://scripts/pixel_filter.gdshader
+res://scenes/levels/world.tscn
+res://scenes/levels/test_level.tscn
+res://assets/materials/dBlueMetal.tres
+res://assets/models/stenMag.mesh
+res://assets/models/weapons/lowmag.mesh
+res://assets/models/weapons/lowsten.mesh
 res://scripts/player.gd
+res://assets/models/weapons/lowbolt.mesh
+res://assets/materials/darkerMetal.tres
