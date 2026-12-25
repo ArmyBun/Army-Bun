@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bsj4gbe18b786"
+path="res://.godot/imported/flower girl.ogg-646b255ebc32dd8d8713474854a0a772.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/music/flower girl.ogg"
+dest_files=["res://.godot/imported/flower girl.ogg-646b255ebc32dd8d8713474854a0a772.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -15,8 +15,44 @@ height = 1.3
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1jxqw"]
 height = 1.3
 
-[sub_resource type="Animation" id="Animation_n287n"]
-length = 0.13333334
+[sub_resource type="Animation" id="Animation_ar5l5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D/weaponOneRemTrans:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.50954777, -0.7381486)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D/weaponOneRemTrans:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("inventoryManager/weaponOne/stenBolt:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.969, 0.221)]
+}
 
 [sub_resource type="Animation" id="Animation_egsnw"]
 resource_name = "stenFire"
@@ -24,31 +60,43 @@ length = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Camera3D/weaponOneRemTrans:rotation")
-tracks/0/interp = 1
+tracks/0/path = NodePath("Camera3D/weaponOneRemTrans:position")
+tracks/0/interp = 0
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.099999994),
-"transitions": PackedFloat32Array(13.9, 889.60077, 0.1890728),
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 0, 0), Vector3(0.12996216, 0, 0), Vector3(0, 0, 0)]
+"values": [Vector3(0, -0.50954777, -0.7381486), Vector3(0, -0.50954777, -0.70035106), Vector3(0, -0.50954777, -0.7381486)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Camera3D/weaponOneRemTrans:position")
-tracks/1/interp = 1
+tracks/1/path = NodePath("Camera3D/weaponOneRemTrans:rotation")
+tracks/1/interp = 0
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.05, 0.099999994),
+"times": PackedFloat32Array(0, 0.05, 0.1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector3(0, -0.4960996, -0.8901777), Vector3(0, -0.496, -0.69), Vector3(0, -0.496, -0.89)]
+"values": [Vector3(0, 0, 0), Vector3(0.08453672, 0, 0), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("inventoryManager/weaponOne/stenBolt:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -0.969, 0.221), Vector3(0, -0.969, -0.42338693), Vector3(0, -0.969, 0.221)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ar5l5"]
 _data = {
-&"RESET": SubResource("Animation_n287n"),
+&"RESET": SubResource("Animation_ar5l5"),
 &"stenFire": SubResource("Animation_egsnw")
 }
 
@@ -70,7 +118,7 @@ aerial_accel = 6.0
 [node name="inventoryManager" type="Node" parent="." unique_id=2012089536]
 
 [node name="weaponOne" type="Node3D" parent="inventoryManager" unique_id=1830648398]
-transform = Transform3D(1, 0, 0, 0, 0.9999996, 0, 0, 0, 0.9999996, 0, 0.36978602, -1.3373361)
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0.22320753, -1.1853069)
 script = ExtResource("3_i3pqv")
 attack_time = 0.11
 speed = 90.0
@@ -87,7 +135,7 @@ transform = Transform3D(0.01, 0, 0, 0, 0.009999999, 0, 0, 0, 0.009999999, 0, -0.
 cast_shadow = 0
 mesh = ExtResource("6_ar5l5")
 
-[node name="stenMag2" type="MeshInstance3D" parent="inventoryManager/weaponOne" unique_id=2018305863]
+[node name="stenBolt" type="MeshInstance3D" parent="inventoryManager/weaponOne" unique_id=2018305863]
 transform = Transform3D(0.01, 0, 0, 0, 0.009999999, 0, 0, 0, 0.009999999, 0, -0.969, 0.221)
 cast_shadow = 0
 mesh = ExtResource("7_ar5l5")
@@ -113,20 +161,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7327553, -0.44715828)
 remote_path = NodePath("../Camera3D")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=185797153]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95217776, -0.44715828)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7327553, -0.44715828)
 cull_mask = 1048573
 fov = 97.0
 far = 100.0
 
 [node name="weaponOneRemTrans" type="RemoteTransform3D" parent="Camera3D" unique_id=100276794]
-transform = Transform3D(1, 0, 0, 0, 0.9999996, 0, 0, 0, 0.9999996, 0, -0.58239174, -0.8901778)
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, -0.50954777, -0.7381486)
 remote_path = NodePath("../../inventoryManager/weaponOne")
 
 [node name="stenShoot" type="AudioStreamPlayer3D" parent="." unique_id=1755874590]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23665571, -4.1039696)
 stream = ExtResource("6_n287n")
-max_db = 0.7
-pitch_scale = 1.11
 parameters/looping = false
 
 [node name="stenFire" type="AnimationPlayer" parent="." unique_id=1471563670]

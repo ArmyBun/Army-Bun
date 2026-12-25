@@ -66,7 +66,7 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed(&"jump") and not is_on_floor() and JUMP_COUNT < 2:
 		JUMP_COUNT += 1
-		velocity.y = JUMP_VELOCITY * 3
+		velocity.y = JUMP_VELOCITY * 2
 
 	if Input.is_action_just_released(&"jump") and JUMP_COUNT < 2 and is_on_floor():
 		JUMP_COUNT += 1
