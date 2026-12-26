@@ -196,5 +196,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7267494, 0.7545312, 0.12301
 [node name="FlowerGirl" type="AudioStreamPlayer" parent="." unique_id=1541699351]
 stream = ExtResource("3_fr1um")
 volume_db = -11.86
-autoplay = true
 parameters/looping = true

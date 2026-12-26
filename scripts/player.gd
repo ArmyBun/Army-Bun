@@ -18,6 +18,15 @@ var FLOOR_COOL = 0
 @onready var attack_timer: Timer = $Timer
 @onready var audio = $stenShoot
 @onready var anim = $stenFire
+@onready var bumpAudio = $bump
+@onready var jumpAudio = $jump
+@onready var jump2Audio = $jump2
+
+@onready var leftRay = $Camera3D/leftCast
+@onready var rightRay = $Camera3D/rightCast
+@onready var backRay = $Camera3D/backCast
+@onready var frontRay = $Camera3D/frontCast
+@onready var buttRay = $buttCast
 
 @export var current_weapon: Weapon
 @export var camera_rotation:Vector2
@@ -55,19 +64,23 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	else:
+	if buttRay.is_colliding() and is_on_floor():
 		JUMP_COUNT = 0
 
 	# Handles the Bunnyhop
-	if Input.is_action_pressed(&"jump") and is_on_floor():
-		JUMP_HOLD += 1
+	if Input.is_action_pressed(&"jump"):
+		if buttRay.is_colliding():
+			JUMP_HOLD += 1
+		if JUMP_HOLD > 1:
+			jumpAudio.play()
 		#print("Holding")
 
-	if Input.is_action_just_pressed(&"jump") and not is_on_floor() and JUMP_COUNT < 2:
+	if Input.is_action_just_pressed(&"jump") and not buttRay.is_colliding() and JUMP_COUNT == 1:
 		JUMP_COUNT += 1
 		velocity.y = JUMP_VELOCITY * 2
+		jump2Audio.play()
 
-	if Input.is_action_just_released(&"jump") and JUMP_COUNT < 2 and is_on_floor():
+	if Input.is_action_just_released(&"jump") and JUMP_COUNT == 0:
 		JUMP_COUNT += 1
 		if JUMP_HOLD >= 18:
 			JUMP_HOLD = 18
@@ -75,6 +88,7 @@ func _physics_process(delta: float) -> void:
 		#print(JUMP_HOLD)
 		velocity.y = JUMP_VELOCITY + JUMP_HOLD / 1.2
 		JUMP_HOLD = 0
+		jumpAudio.play()
 
 	# Handles Shooting, also see func at bottom
 	if Input.is_action_pressed(&"shoot"):
@@ -99,6 +113,20 @@ func _physics_process(delta: float) -> void:
 	t_bob += delta * velocity.length() * float(is_on_floor())
 	head.transform.origin = _headbob(t_bob)
 	
+	# Handles colliding in specific directions
+	if leftRay.is_colliding() and Input.is_action_pressed("strafeLeft"):
+		print("Loli")
+		bumpAudio.play()
+	if rightRay.is_colliding() and Input.is_action_pressed("strafeRight"):
+		print("Uohhh")
+		bumpAudio.play()
+	if frontRay.is_colliding() and Input.is_action_pressed("forward") and is_on_wall():
+		print("Flat Chest")
+		bumpAudio.play()
+	if backRay.is_colliding() and Input.is_action_pressed("backward"):
+		print("Cunny")
+		bumpAudio.play()
+
 	move_and_slide()
 
 #endregion

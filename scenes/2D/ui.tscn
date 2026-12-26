@@ -6,12 +6,36 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ar5l5"]
 bg_color = Color(0.9490196, 0.46666667, 0.69803923, 1)
-border_width_left = 8
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 8
 border_color = Color(0.78039217, 0.15294118, 0.5764706, 1)
 corner_detail = 1
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1pkwn"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+draw_center = false
+border_width_top = 5
+border_width_right = 5
+border_color = Color(0.9490196, 0.7490196, 0.84705883, 1)
+corner_detail = 1
+expand_margin_left = 8.0
+expand_margin_bottom = 8.0
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uownq"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+draw_center = false
+border_width_left = 8
+border_width_bottom = 8
+border_color = Color(0.85, 0.25500003, 0.5425835, 1)
+corner_detail = 1
+expand_margin_top = 3.0
+expand_margin_right = 3.0
 anti_aliasing = false
 
 [node name="UI" type="CanvasLayer" unique_id=657591472]
@@ -20,7 +44,7 @@ script = ExtResource("1_fyqef")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1979163710]
 sprite_frames = SubResource("SpriteFrames_m6e0p")
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=327958566]
+[node name="PanelContainer" type="Panel" parent="." unique_id=2144159298]
 texture_filter = 1
 texture_repeat = 1
 anchors_preset = 12
@@ -34,21 +58,39 @@ offset_transform_enabled = true
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ar5l5")
 
+[node name="Panel" type="Panel" parent="PanelContainer" unique_id=1143538315]
+texture_filter = 1
+layout_mode = 0
+offset_left = 8.0
+offset_right = 1600.0
+offset_bottom = 152.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_1pkwn")
+
+[node name="Panel2" type="Panel" parent="PanelContainer" unique_id=374217970]
+texture_filter = 1
+layout_mode = 0
+offset_left = 8.0
+offset_right = 1600.0
+offset_bottom = 152.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, 8)
+theme_override_styles/panel = SubResource("StyleBoxFlat_uownq")
+
 [node name="crosshairVer" type="ColorRect" parent="." unique_id=20526822]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -1.5
-offset_top = -18.0
-offset_right = 1.5
-offset_bottom = 18.0
+offset_left = -2.0
+offset_top = -15.0
+offset_right = 2.0
+offset_bottom = 15.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(1.5, 18)
+pivot_offset = Vector2(2, 15)
 mouse_filter = 2
-color = Color(1, 0.8082754, 0.25420284, 1)
+color = Color(1, 0.80784315, 0.25490198, 0.74509805)
 
 [node name="crosshairHor" type="ColorRect" parent="." unique_id=1536859978]
 anchors_preset = 8
@@ -56,13 +98,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -1.5
-offset_top = -18.0
-offset_right = 1.5
-offset_bottom = 18.0
+offset_left = -2.0
+offset_top = -15.0
+offset_right = 2.0
+offset_bottom = 15.0
 grow_horizontal = 2
 grow_vertical = 2
 rotation = 1.5707964
-pivot_offset = Vector2(1.5, 18)
+pivot_offset = Vector2(2, 15)
 mouse_filter = 2
-color = Color(1, 0.8082754, 0.25420284, 1)
+color = Color(1, 0.80784315, 0.25490198, 0.8627451)

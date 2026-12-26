@@ -8,6 +8,8 @@
 [ext_resource type="ArrayMesh" uid="uid://dynio3st30wap" path="res://assets/models/weapons/lowmag.mesh" id="6_ar5l5"]
 [ext_resource type="AudioStream" uid="uid://cd47xiay5vn4m" path="res://assets/audio/effects/stenShoot.ogg" id="6_n287n"]
 [ext_resource type="ArrayMesh" uid="uid://cjj3qxjauvobl" path="res://assets/models/weapons/lowbolt.mesh" id="7_ar5l5"]
+[ext_resource type="AudioStream" uid="uid://so8bvl4ujckc" path="res://assets/audio/effects/bump.ogg" id="9_843mt"]
+[ext_resource type="AudioStream" uid="uid://b3ujdfwcj4tl2" path="res://assets/audio/effects/jump.ogg" id="10_p0q4u"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_2hs0m"]
 height = 1.3
@@ -211,6 +213,34 @@ far = 100.0
 transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, -0.50954777, -0.7381486)
 remote_path = NodePath("../../inventoryManager/weaponOne")
 
+[node name="leftCast" type="RayCast3D" parent="Camera3D" unique_id=1005414068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, 0.5)
+target_position = Vector3(-0.7, 0, 0)
+hit_from_inside = true
+debug_shape_custom_color = Color(1, 0, 1, 1)
+debug_shape_thickness = 5
+
+[node name="rightCast" type="RayCast3D" parent="Camera3D" unique_id=1755986462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, 0.5)
+target_position = Vector3(0.7, 0, 0)
+hit_from_inside = true
+debug_shape_custom_color = Color(1, 0, 1, 1)
+debug_shape_thickness = 5
+
+[node name="frontCast" type="RayCast3D" parent="Camera3D" unique_id=792454310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+target_position = Vector3(0, 0, -0.2)
+hit_from_inside = true
+debug_shape_custom_color = Color(1, 0, 1, 1)
+debug_shape_thickness = 5
+
+[node name="backCast" type="RayCast3D" parent="Camera3D" unique_id=426883448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
+target_position = Vector3(0, 0, 0.7)
+hit_from_inside = true
+debug_shape_custom_color = Color(1, 0, 1, 1)
+debug_shape_thickness = 5
+
 [node name="stenShoot" type="AudioStreamPlayer3D" parent="." unique_id=1755874590]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23665571, -4.1039696)
 stream = ExtResource("6_n287n")
@@ -223,3 +253,22 @@ clear_cache_on_stop = false
 [node name="stenReload" type="AnimationPlayer" parent="." unique_id=50014893]
 libraries/ = SubResource("AnimationLibrary_pinu4")
 clear_cache_on_stop = false
+
+[node name="buttCast" type="RayCast3D" parent="." unique_id=1738911556]
+target_position = Vector3(0, -1.3, 1.3)
+hit_from_inside = true
+debug_shape_custom_color = Color(1, 0, 1, 1)
+debug_shape_thickness = 5
+
+[node name="bump" type="AudioStreamPlayer3D" parent="." unique_id=1415077611]
+stream = ExtResource("9_843mt")
+parameters/looping = false
+
+[node name="jump" type="AudioStreamPlayer3D" parent="." unique_id=1730906758]
+stream = ExtResource("10_p0q4u")
+parameters/looping = false
+
+[node name="jump2" type="AudioStreamPlayer3D" parent="." unique_id=619952295]
+stream = ExtResource("10_p0q4u")
+pitch_scale = 1.25
+parameters/looping = false
