@@ -10,6 +10,7 @@ const MAX_PITCH:float = deg_to_rad(90)
 
 var t_bob = 0.0
 var JUMP_COUNT = 0
+signal jumpHold_changed(new_jump: int)
 var JUMP_HOLD = 0
 var FLOOR_COOL = 0
 
@@ -69,8 +70,9 @@ func _physics_process(delta: float) -> void:
 
 	# Handles the Bunnyhop
 	if Input.is_action_pressed(&"jump"):
-		if buttRay.is_colliding():
+		if buttRay.is_colliding() and JUMP_HOLD <= 17:
 			JUMP_HOLD += 1
+			jumpHold_changed.emit(JUMP_HOLD)
 		if JUMP_HOLD > 1:
 			jumpAudio.play()
 		#print("Holding")
@@ -82,12 +84,14 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_released(&"jump") and JUMP_COUNT == 0:
 		JUMP_COUNT += 1
-		if JUMP_HOLD >= 18:
-			JUMP_HOLD = 18
+		# Jump hold can no longer go above 18
+		#if JUMP_HOLD >= 18:
+		#	JUMP_HOLD = 18
 		#print(JUMP_VELOCITY)
 		#print(JUMP_HOLD)
 		velocity.y = JUMP_VELOCITY + JUMP_HOLD / 1.2
 		JUMP_HOLD = 0
+		jumpHold_changed.emit(JUMP_HOLD)
 		jumpAudio.play()
 
 	# Handles Shooting, also see func at bottom

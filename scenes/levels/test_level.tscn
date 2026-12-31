@@ -28,6 +28,7 @@ distance_fade_max_distance = 0.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_f3sb7"]
 material = SubResource("StandardMaterial3D_ioo17")
+size = Vector3(1, 0.8828125, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yautc"]
 
@@ -152,6 +153,33 @@ mesh = SubResource("BoxMesh_f3sb7")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cube Holder/awesomeCube2/StaticBody3D" unique_id=1377580480]
 shape = SubResource("BoxShape3D_yautc")
 
+[node name="awesomeCube6" type="MeshInstance3D" parent="Cube Holder" unique_id=484474988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8745928, 2.5625353, 0.583144)
+mesh = SubResource("BoxMesh_f3sb7")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube Holder/awesomeCube6" unique_id=1495964373]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube Holder/awesomeCube6/StaticBody3D" unique_id=442838821]
+shape = SubResource("BoxShape3D_yautc")
+
+[node name="awesomeCube7" type="MeshInstance3D" parent="Cube Holder" unique_id=1316407808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.731985, 4.317351, -1.0736688)
+mesh = SubResource("BoxMesh_f3sb7")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube Holder/awesomeCube7" unique_id=829885787]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube Holder/awesomeCube7/StaticBody3D" unique_id=2093819549]
+shape = SubResource("BoxShape3D_yautc")
+
+[node name="awesomeCube8" type="MeshInstance3D" parent="Cube Holder" unique_id=613718500]
+transform = Transform3D(0.8789906, 0, 0, 0, 1, 0, 0, 0, 0.3, 1.731985, 5.166373, -1.3895353)
+mesh = SubResource("BoxMesh_f3sb7")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube Holder/awesomeCube8" unique_id=2059056120]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube Holder/awesomeCube8/StaticBody3D" unique_id=1260409386]
+shape = SubResource("BoxShape3D_yautc")
+
 [node name="awesomeCube3" type="MeshInstance3D" parent="Cube Holder" unique_id=1514938217]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4188747, -0.007016182, -4.5701475)
 mesh = SubResource("BoxMesh_f3sb7")
@@ -201,3 +229,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7267494, 0.7545312, 0.12301
 stream = ExtResource("3_fr1um")
 volume_db = -11.86
 parameters/looping = true
+
+[node name="Texts" type="Node3D" parent="." unique_id=1790203502]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -19.183268, 3.56634, -2.7239022)
+
+[node name="High Jump Label" type="Label3D" parent="Texts" unique_id=1009499679]
+text = "Practice Jumping Higher Here!"
+font_size = 64
+outline_size = 24
+
+[node name="hiddenmessage" type="Label3D" parent="Texts" unique_id=1588887554]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.45860767, 24.111282, 12.793692)
+text = "Shouldn't that cunny be jumping 
+on cocks instead?~ <3"
+
+[node name="Long Jump" type="Label3D" parent="Texts" unique_id=343394623]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 9.530491, 0, 38.59619)
+text = "Long Jump Here!"
+font_size = 64
+outline_size = 24
